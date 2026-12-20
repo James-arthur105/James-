@@ -8,28 +8,25 @@
 * { box-sizing: border-box; }
 body {
     margin: 0;
-    background: linear-gradient(135deg, #fff0f6 0%, #fce1ef 45%, #e9e4ff 100%);
+    background: #17131b url("background-kamu.jpg") center center / cover fixed no-repeat;
     font-family: Arial, sans-serif;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 18px 0;
     position: relative;
     overflow-x: hidden;
 }
-/* Background baru: pink pastel, lavender, dan gelembung lembut */
+/* Lapisan gelap tipis agar foto tetap terlihat dan tulisan mudah dibaca. */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    background:
-        radial-gradient(circle at 12% 18%, rgba(255,255,255,.85) 0 5%, transparent 5.5%),
-        radial-gradient(circle at 88% 24%, rgba(255,255,255,.65) 0 7%, transparent 7.5%),
-        radial-gradient(circle at 18% 82%, rgba(255,190,218,.35) 0 9%, transparent 9.5%),
-        radial-gradient(circle at 82% 82%, rgba(190,181,255,.28) 0 10%, transparent 10.5%);
+    background: linear-gradient(135deg, rgba(15,10,20,.42), rgba(35,12,30,.25));
 }
 #login { position: relative; z-index: 1; }
 #login {
@@ -94,7 +91,9 @@ body::before {
     text-align: center;
 }
 .kartu {
-    background: rgba(255,255,255,.92);
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     border: 1px solid rgba(255,255,255,.9);
     border-radius: 30px;
     padding: 20px;
@@ -117,10 +116,11 @@ body::before {
     margin-top: 12px;
     padding: 8px;
     border-radius: 22px;
-    background: linear-gradient(135deg, #fff0f6, #f1edff);
+    background: linear-gradient(135deg, rgba(255,240,246,.96), rgba(241,237,255,.96));
     font-size: 42px;
-    box-shadow: 0 6px 18px rgba(255, 113, 159, .16);
-    animation: stikerGoyang 2s ease-in-out infinite;
+    box-shadow: 0 8px 24px rgba(255, 80, 145, .28), 0 0 0 5px rgba(255,255,255,.28);
+    animation: stikerGoyang 1.8s ease-in-out infinite;
+    transform-origin: center;
 }
 @keyframes stikerGoyang {
     0%, 100% { transform: rotate(-5deg) translateY(0); }
