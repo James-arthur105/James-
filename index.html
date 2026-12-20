@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #fff0f6 0%, #fce1ef 45%, #e9e4ff 100%);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+    position: relative;
+    overflow-x: hidden;
+}
+/* Background baru: pink pastel, lavender, dan gelembung lembut */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.85) 0 5%, transparent 5.5%),
+        radial-gradient(circle at 88% 24%, rgba(255,255,255,.65) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 18% 82%, rgba(255,190,218,.35) 0 9%, transparent 9.5%),
+        radial-gradient(circle at 82% 82%, rgba(190,181,255,.28) 0 10%, transparent 10.5%);
+}
+#login { position: relative; z-index: 1; }
+#login {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+.cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-image: url("depan.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+#password {
+    position: absolute;
+    left: 21%;
+    top: 63.5%;
+    width: 58%;
+    height: 8%;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.25);
+    border-radius: 30px;
+    text-align: center;
+    font-size: 18px;
+    color: #7d4058;
+}
+#buka {
+    position: absolute;
+    left: 33%;
+    top: 75.5%;
+    width: 34%;
+    height: 8%;
+    border: none;
+    border-radius: 30px;
+    background: transparent;
+    font-size: 17px;
+    font-weight: bold;
+    color: transparent;
+    cursor: pointer;
+}
+#salah {
+    display: none;
+    margin: 10px auto 0;
+    color: #d62855;
+    font-weight: bold;
+    padding: 10px 14px;
+    width: fit-content;
+    max-width: 90%;
+    background: rgba(255,255,255,.7);
+    border-radius: 18px;
+}
+.shake { animation: shake .35s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+#hadiah, #selesai, #plotTwist { position: relative; z-index: 1; }
+#hadiah {
+    display: none;
+    width: 95%;
+    max-width: 450px;
+    text-align: center;
+}
+.kartu {
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 14px 38px rgba(153, 93, 132, .16);
+}
+#stiker, #videoHadiah {
+    width: 100%;
+    max-width: 350px;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 20px;
+}
+#videoHadiah { display: none; background: #000; }
+#stikerPesan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 66px;
+    min-height: 66px;
+    margin-top: 12px;
+    padding: 8px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fff0f6, #f1edff);
+    font-size: 42px;
+    box-shadow: 0 6px 18px rgba(255, 113, 159, .16);
+    animation: stikerGoyang 2s ease-in-out infinite;
+}
+@keyframes stikerGoyang {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(5deg) translateY(-4px); }
+}
+#judul {
+    margin-top: 15px;
+    color: #ff5f91;
+    font-size: 25px;
+    font-weight: bold;
+}
+#pesan {
+    margin-top: 15px;
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 80px;
+}
+#nomor {
+    color: #ff8bad;
+    font-size: 14px;
+    margin-top: 10px;
+}
+#candaan {
+    margin: 12px auto 0;
+    color: #a45a78;
+    font-size: 14px;
+    line-height: 1.45;
+    background: #fff0f5;
+    border-radius: 16px;
+    padding: 10px;
+}
+#kejutan {
+    margin: 10px 0 0;
+    padding: 10px 16px;
+    border: 1px dashed #ff91b5;
+    border-radius: 20px;
+    background: #fff7fa;
+    color: #e65388;
+    font-weight: bold;
+    cursor: pointer;
+}
+#hujanHati { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.hatiJatuh { position: absolute; top: -35px; animation: jatuh linear forwards; opacity: .9; }
+@keyframes jatuh { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+#plotTwist {
+    display: none;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+#plotTwist .kartu { background: #fff7fa; }
+#plotTwist h2 { color: #ff5f91; }
+#plotTwist p { color: #66515a; line-height: 1.6; }
+#akhirButton { border:0; border-radius:25px; padding:13px 22px; background:#ff719f; color:white; font-weight:bold; font-size:16px; cursor:pointer; }
+#selesai { display:none; }
+#lanjut {
+    margin-top: 15px;
+    padding: 13px 35px;
+    border: none;
+    border-radius: 25px;
+    background: #ff719f;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+#selesai {
+    display: none;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+#selesai h1 { color: #ff5f91; }
+#selesai p {
+    color: #555;
+    font-size: 19px;
+    line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <div class="cover">
+        <input type="password" id="password" placeholder="Password">
+        <button id="buka" onclick="bukaHadiah()">BUKA</button>
+    </div>
+    <div id="salah">Password salah 💔</div>
+</div>
+
+<div id="hadiah">
+    <div class="kartu">
+        <img id="stiker">
+        <video id="videoHadiah" controls playsinline preload="metadata"></video>
+        <div id="stikerPesan" aria-label="Stiker lucu">🥰</div>
+        <div id="judul">❤️ Untuk Kamu ❤️</div>
+        <div id="pesan"></div>
+        <div id="nomor"></div>
+        <div id="candaan">Psst... kamu lucu, tapi jangan ge-er dulu 😭💗</div>
+        <button id="kejutan" onclick="kejutanRandom()">Pencet kalau kangen 🙈</button><br>
+        <button id="lanjut" onclick="berikutnya()">OK ❤️</button>
+    </div>
+</div>
+
+<div id="plotTwist">
+    <div class="kartu">
+        <h2>EH TUNGGU DULU 😭</h2>
+        <p>Jangan pergi dulu, masih ada satu pesan terakhir buat kamu...</p>
+        <div style="font-size:48px;margin:12px">🎁💗</div>
+        <button id="akhirButton" onclick="bukaAkhir()">BUKA YANG TERAKHIR ✨</button>
+    </div>
+</div>
+
+<div id="selesai">
+    <div class="kartu">
+        <h1>❤️ Terima Kasih ❤️</h1>
+        <p>
+            Sampai di sini dulu pesan kecil ini.
+            <br><br>
+            Semoga kamu suka. 🥰
+            <br><br>
+            I Love You ❤️
+        </p>
+    </div>
+</div>
+
+<audio id="musik" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+<div id="hujanHati" aria-hidden="true"></div>
+
+<script>
+const hadiah = [
+    // Tambahkan 3 foto milikmu ke folder yang sama dengan index.html.
+    // Gunakan nama file: foto1.jpg, foto2.jpg, dan foto3.jpg.
+    {
+        jenis: "gambar",
+        gambar: "foto1.jpg",
+        pesan: "Foto pertama buat kamu. Jangan senyum-senyum sendiri yaa 😭💗"
+    ,
+        stiker: "🥹💗"
+    },
+    {
+        jenis: "gambar",
+        gambar: "foto2.jpg",
+        pesan: "Foto kedua! Bukti kalau hari ini ada yang spesial 🥹"
+    ,
+        stiker: "🐻💕"
+    },
+    {
+        jenis: "gambar",
+        gambar: "foto3.jpg",
+        pesan: "Dan foto ketiga... simpan baik-baik yaa ❤️"
+    ,
+        stiker: "🐰🌷"
+    },
+    {
+        jenis: "gambar",
+        gambar: "1000000268.gif",
+        pesan: "Get well soon, I hope you feel much better after resting."
+    ,
+        stiker: "😷💖"
+    },
+    {
+        jenis: "gambar",
+        gambar: "1000000208.gif",
+        pesan: "Hope you feel better soon. Don't push yourself too hard today."
+    ,
+        stiker: "🐱💤"
+    },
+    {
+        jenis: "gambar",
+        gambar: "1000000209.gif",
+        pesan: "Take care of yourself and get some rest. I hope your bad mood goes away too."
+    ,
+        stiker: "🧸✨"
+    },
+    {
+        jenis: "gambar",
+        gambar: "1000000267.gif",
+        pesan: "I hope you get better quickly. Just take your time and rest well."
+    ,
+        stiker: "🥺🌸"
+    },
+
+    // Dua video: letakkan file video1.mp4 dan video2.mp4
+    // di folder yang sama dengan index.html.
+    {
+        jenis: "video",
+        video: "video1.mp4",
+        pesan: "Video pertama khusus untuk kamu ❤️"
+    ,
+        stiker: "🐣❤️"
+    },
+    {
+        jenis: "video",
+        video: "video2.mp4",
+        pesan: "Dan ini video kedua 🥰"
+    ,
+        stiker: "🙈💞"
+    }
+];
+
+let nomorSekarang = 0;
+const pesanSalah = [
+    "YAKALI GAMPANG BANGET MAU MASUK 😭",
+    "Coba inget-inget lagi, jangan asal pencet wkwk 🤣",
+    "Hmm... kayaknya kamu perlu minum dulu deh 🥤",
+    "Password-nya bukan tebak-tebakan yaa 😭💗"
+];
+const pesanRandom = [
+    "Jangan lupa senyum hari ini. Gratis kok, belum kena pajak 😭",
+    "Kalau kamu capek, istirahat ya. Jangan sok kuat terus, superhero KW 🤏",
+    "Peringatan: kamu terlalu menggemaskan. Harap kurangi 2% 😤💗",
+    "Aku cuma mau bilang... kamu jangan lupa makan, nanti aku marahin dari jauh 😭",
+    "Kamu boleh tutup website ini, tapi jangan lupa bahagia yaa 🥺"
+];
+
+function hujanHati(jumlah = 18) {
+    const wadah = document.getElementById("hujanHati");
+    const simbol = ["💗", "💕", "💖", "✨", "🌸"];
+    for (let i = 0; i < jumlah; i++) {
+        const el = document.createElement("span");
+        el.className = "hatiJatuh";
+        el.textContent = simbol[Math.floor(Math.random() * simbol.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (15 + Math.random() * 18) + "px";
+        el.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+        wadah.appendChild(el);
+        setTimeout(() => el.remove(), 4700);
+    }
+}
+
+function kejutanRandom() {
+    const teks = pesanRandom[Math.floor(Math.random() * pesanRandom.length)];
+    document.getElementById("candaan").textContent = teks;
+    hujanHati(10);
+}
+
+function bukaHadiah() {
+    let password = document.getElementById("password").value;
+
+    if (password === "James") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("hadiah").style.display = "block";
+
+        let musik = document.getElementById("musik");
+        musik.play().catch(function(error) {
+            console.log("Musik belum diputar:", error);
+        });
+
+        tampilkanPesan();
+    } else {
+        const salah = document.getElementById("salah");
+        salah.textContent = pesanSalah[Math.floor(Math.random() * pesanSalah.length)];
+        salah.style.display = "block";
+        salah.classList.remove("shake");
+        void salah.offsetWidth;
+        salah.classList.add("shake");
+    }
+}
+
+function tampilkanPesan() {
+    let data = hadiah[nomorSekarang];
+    let gambar = document.getElementById("stiker");
+    let video = document.getElementById("videoHadiah");
+
+    // Hentikan video sebelumnya setiap kali berpindah halaman.
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    if (data.jenis === "video") {
+        gambar.style.display = "none";
+        video.style.display = "block";
+        video.src = data.video;
+        video.load();
+    } else {
+        video.style.display = "none";
+        gambar.style.display = "block";
+        gambar.src = data.gambar;
+    }
+
+    document.getElementById("pesan").innerHTML = data.pesan;
+    document.getElementById("stikerPesan").textContent = data.stiker || "💗✨";
+    document.getElementById("nomor").innerHTML =
+        "Pesan " + (nomorSekarang + 1) + " dari " + hadiah.length;
+    document.getElementById("candaan").textContent = "Psst... ada tombol rahasia di bawah. Coba pencet 🙈";
+}
+
+function berikutnya() {
+    nomorSekarang++;
+
+    if (nomorSekarang < hadiah.length) {
+        tampilkanPesan();
+        hujanHati(12);
+    } else {
+        document.getElementById("videoHadiah").pause();
+        document.getElementById("hadiah").style.display = "none";
+        document.getElementById("plotTwist").style.display = "block";
+        hujanHati(25);
+    }
+}
+
+function bukaAkhir() {
+    document.getElementById("plotTwist").style.display = "none";
+    document.getElementById("selesai").style.display = "block";
+    hujanHati(35);
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") bukaHadiah();
+});
+</script>
+
+</body>
+</html>
